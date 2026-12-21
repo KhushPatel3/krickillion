@@ -1,0 +1,3 @@
+import Stripe from 'stripe';import {NextResponse} from 'next/server';
+export async function GET(){if(!process.env.STRIPE_SECRET_KEY||!process.env.STRIPE_CREASE_PASS_PRICE_ID)return NextResponse.json({error:'Crease Pass checkout is not configured yet.'},{status:503});const stripe=new Stripe(process.env.STRIPE_SECRET_KEY);const session=await stripe.checkout.sessions.create({mode:'subscription',line_items:[{price:process.env.STRIPE_CREASE_PASS_PRICE_ID,quantity:1}],success_url:`${process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000'}?pass=success`,cancel_url:process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000',metadata:{product:'crease-pass'}});return NextResponse.redirect(session.url!)}
+

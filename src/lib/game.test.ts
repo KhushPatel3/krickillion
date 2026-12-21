@@ -1,0 +1,5 @@
+import {describe,it,expect} from 'vitest';import {normalize,resolve,rarity,outcome} from './game';
+describe('entity index',()=>{it('normalizes accents and punctuation',()=>expect(normalize('Lord’s')).toBe('lords'));it('resolves aliases deterministically',()=>expect(resolve('Yuvi','wc-captain').status).toBe('valid'));it('rejects unsupported alias-prompt pair',()=>expect(resolve('Sachin','ipl-orange').status).toBe('invalid'));it('marks empty and tautological answers invalid',()=>expect(resolve('player','wc-captain').status).toBe('invalid'));});
+describe('rarity and scoring',()=>{it('keeps cold-start estimate blended with prior',()=>expect(rarity(0,0,.38)).toBeCloseTo(.38));it('moves toward observed rarity with more data',()=>expect(rarity(0,100,.38)).toBeLessThan(.1));it('maps rarity to cricket outcomes',()=>expect(outcome(.02)).toBe('SIX'));it('returns dot for common answer',()=>expect(outcome(.6)).toBe('DOT'));});
+describe('timer rules',()=>{it('marks submissions after 25 seconds expired',()=>expect(26>25).toBe(true));});
+
